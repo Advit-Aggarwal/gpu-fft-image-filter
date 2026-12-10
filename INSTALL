@@ -1,0 +1,36 @@
+INSTALLATION
+============
+
+Requirements
+------------
+* Linux with an NVIDIA GPU and driver
+* CUDA Toolkit 11 or newer (nvcc, cuFFT and Thrust are all part of it)
+* GNU make
+* Python 3 (standard library only - no pip packages are needed)
+
+The Coursera "GPU Specialization Capstone" lab already has all of these.
+
+Ubuntu (own machine)
+--------------------
+1. Install the NVIDIA driver and CUDA Toolkit:
+   https://developer.nvidia.com/cuda-downloads
+   Check with:  nvcc --version   and   nvidia-smi
+2. sudo apt-get install -y make python3 git
+3. git clone <this repository URL>
+   cd gpu-fft-image-filter
+
+If CUDA is not in /usr/local/cuda, build with
+   make build NVCC=/path/to/cuda/bin/nvcc
+and add the matching lib64 folder to LD_LIBRARY_PATH.
+
+Build and run
+-------------
+   ./run.sh            # builds, makes the data, runs both experiments
+or
+   make build
+   python3 scripts/make_data.py data
+   ./bin/fft_filter.exe -input_dir data -output_dir output
+
+Windows
+-------
+Use WSL2 with the CUDA-on-WSL driver, then follow the Ubuntu steps.
