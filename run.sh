@@ -45,3 +45,5 @@ for d in output/denoise/c*; do
     "output/png/sloth_noisy_lowpass_$(basename "$d").png" > /dev/null
 done
 echo "PNG copies of all images: output/png/"
+
+bash scripts/package_proof.sh
